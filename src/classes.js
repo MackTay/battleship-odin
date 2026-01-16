@@ -19,7 +19,7 @@ function ship(length) {
     return { length, getHits, hit, getSunk, isSunk, getAlign, changeAlign };
 };
 
-// Create a 10x10 gameboard with 0s for unknown spaces, 1s for ship, and 2s for misses, 3s for hits
+// Create a 10x10 gameboard with 0s for unknown spaces, variable for ship, and 1s for misses, 2s for hits
 function gameBoard() {
     const board = [
         [0,0,0,0,0,0,0,0,0,0],
@@ -37,12 +37,35 @@ function gameBoard() {
 
     // expecting a ship factory and 2-index array which will serve as starting point placement, going left-to-right
     const addShip = (ship, place) => {
-        for (let i = place[1]; i < place[1] + ship.length; i++) {
-            board[place[0]][i] = 1;            
+        if (ship.getAlign() === 'horizontal') {
+            for (let i = place[1]; i < place[1] + ship.length; i++) {
+                if (board[place[0]][i] != 0) {
+                    throw new Error("Cannot place here!");
+                }       
+            }
+        } else {
+            for (let i = place[0]; i < place[0] + ship.length; i++) {
+                if (board[i][place[1]] != 0) {
+                    throw new Error("Cannot place here!");
+                }          
+            }
         }
-    }
+        if (ship.getAlign() === 'horizontal') {
+            for (let i = place[1]; i < place[1] + ship.length; i++) {
+            board[place[0]][i] = ship;            
+            }
+        } else {
+            for (let i = place[0]; i < place[0] + ship.length; i++) {
+            board[i][place[1]] = ship;            
+            }
+        }
+    };
+
+    const receiveAttack = (place) => {
+        
+    };
     
-    return { getBoard, addShip };
+    return { getBoard, addShip, receiveAttack };
 };
 
 export { ship, gameBoard };
