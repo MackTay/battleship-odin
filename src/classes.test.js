@@ -112,68 +112,38 @@ test('board does not add ship if ANY target spot is full', () => {
 
 // receiveAttack tests
 
-// test('receiveAttack registers missed attacks as 1', () => {
-//     const newShip = ship(2);
-//     const newShip2 = ship(3);
-//     const game = gameBoard();
-//     game.addShip(newShip, [2,3]);
-//     game.addShip(newShip2, [3,4]);
+test('receiveAttack registers missed attacks as 1', () => {
+    const game = gameBoard();
 
-//     game.receiveAttack([1,1]);
-//     game.receiveAttack([7,7]);
+    game.receiveAttack([1,1]);
+    game.receiveAttack([7,7]);
 
-//     expect(game.getBoard()).toEqual(
-//         [
-//         [0,0,0,0,0,0,0,0,0,0],
-//         [0,1,0,0,0,0,0,0,0,0],
-//         [0,0,0,newShip,newShip,0,0,0,0,0],
-//         [0,0,0,0,newShip2,newShip2,newShip2,0,0,0],
-//         [0,0,0,0,0,0,0,0,0,0],
-//         [0,0,0,0,0,0,0,0,0,0],
-//         [0,0,0,0,0,0,0,0,0,0],
-//         [0,0,0,0,0,0,0,1,0,0],
-//         [0,0,0,0,0,0,0,0,0,0],
-//         [0,0,0,0,0,0,0,0,0,0]
-//     ]
-//     );
-// });
+    expect(game.getBoard()[1][1]).toBe(1);
+    expect(game.getBoard()[7][7]).toBe(1);
+    expect(game.getBoard()[1][2]).toBe(0);
+});
 
-// test('receiveAttack registers hits as 2 and sends hit to appropriate ship', () => {
-//     const newShip = ship(2);
-//     const newShip2 = ship(3);
-//     const game = gameBoard();
-//     game.addShip(newShip, [2,3]);
-//     game.addShip(newShip2, [3,4]);
+test('receiveAttack registers hits as 2 and sends hit to appropriate ship', () => {
+    const game = gameBoard();
+    game.addShip(2, 'horizontal', [2,3]);
+    game.receiveAttack([2,3]);
 
-//     game.receiveAttack([2,3]);
+    expect(game.getBoard()[2][3]).toBe(2);
+    expect(game.getBoard()[2][4]).toMatchObject({
+        length: 2
+    });
+    expect(game.getBoard()[2][5]).toBe(0);
+    expect(game.getBoard()[2][4].getHits()).toBe(1);
+});
 
-//     expect(game.getBoard()).toEqual(
-//         [
-//         [0,0,0,0,0,0,0,0,0,0],
-//         [0,0,0,0,0,0,0,0,0,0],
-//         [0,0,0,2,newShip,0,0,0,0,0],
-//         [0,0,0,0,newShip2,newShip2,newShip2,0,0,0],
-//         [0,0,0,0,0,0,0,0,0,0],
-//         [0,0,0,0,0,0,0,0,0,0],
-//         [0,0,0,0,0,0,0,0,0,0],
-//         [0,0,0,0,0,0,0,0,0,0],
-//         [0,0,0,0,0,0,0,0,0,0],
-//         [0,0,0,0,0,0,0,0,0,0]
-//     ]
-//     );
+test('throw error when attempting hit on missed, hit, or non-existing tile', () => {
+    const game = gameBoard();
+    game.addShip(2, 'horizontal', [2,3]);
+    game.receiveAttack([2,3]);
+    game.receiveAttack([2,2]);
 
-//     expect(newShip.getHits()).toBe(1);
-// });
-
-// test('throw error when attempting hit on missed, hit, or non-existing tile', () => {
-//     const newShip = ship(2);
-//     const game = gameBoard();
-//     game.addShip(newShip, [2,3]);
-//     game.receiveAttack([2,3]);
-//     game.receiveAttack([2,2]);
-
-//     expect(() => { game.receiveAttack([2,3]); }).toThrow();
-//     expect(() => { game.receiveAttack([2,2]); }).toThrow();
-//     expect(() => { game.receiveAttack([10,2]); }).toThrow();
-// });
+    expect(() => { game.receiveAttack([2,3]); }).toThrow();
+    expect(() => { game.receiveAttack([2,2]); }).toThrow();
+    expect(() => { game.receiveAttack([10,2]); }).toThrow();
+});
 
