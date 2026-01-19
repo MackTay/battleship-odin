@@ -29,6 +29,9 @@ function gameBoard() {
     ];
     const getBoard = () => board;
 
+    const shipList = [];
+    const getShips = () => shipList;
+
     // expecting length, alignment, and 2-index array for starting tile placement
     // create ship with factory and use alignment to determine whether to place vertical or horizontal from start tile
     const addShip = (length, alignment, place) => {
@@ -59,6 +62,8 @@ function gameBoard() {
             board[i][place[1]] = newShip;            
             }
         }
+
+        shipList.push(newShip);
     };
 
     const receiveAttack = (place) => {
@@ -77,7 +82,7 @@ function gameBoard() {
         
     };
     
-    return { getBoard, addShip, receiveAttack };
+    return { getBoard, addShip, receiveAttack, getShips };
 };
 
 export { ship, gameBoard };
