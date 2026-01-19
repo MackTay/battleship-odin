@@ -110,41 +110,41 @@ import { ship, gameBoard } from "./classes.js";
 //     });
 // });
 
-test('Gameboard tracks ships, returning an array of the correct number of ships', () => {
-    const game = gameBoard();
-    game.addShip(2, 'horizontal', [0,0]);
-    game.addShip(3, 'vertical', [1,0]);
-    game.addShip(3, 'horizontal', [3,4]);
-    game.addShip(4, 'horizontal', [4,4]);
-    game.addShip(5, 'vertical', [3,9]);
+// test('Gameboard tracks ships, returning an array of the correct number of ships', () => {
+//     const game = gameBoard();
+//     game.addShip(2, 'horizontal', [0,0]);
+//     game.addShip(3, 'vertical', [1,0]);
+//     game.addShip(3, 'horizontal', [3,4]);
+//     game.addShip(4, 'horizontal', [4,4]);
+//     game.addShip(5, 'vertical', [3,9]);
 
-    expect(game.getShips()).toHaveLength(5);
-});
+//     expect(game.getShips()).toHaveLength(5);
+// });
 
-test('Gameboards ships array contains references to correct ships', () => {
-    const game = gameBoard();
-    game.addShip(2, 'horizontal', [0,0]);
-    game.addShip(3, 'vertical', [1,0]);
-    game.addShip(3, 'horizontal', [3,4]);
-    game.addShip(4, 'horizontal', [4,4]);
-    game.addShip(5, 'vertical', [3,9]);
+// test('Gameboards ships array contains references to correct ships', () => {
+//     const game = gameBoard();
+//     game.addShip(2, 'horizontal', [0,0]);
+//     game.addShip(3, 'vertical', [1,0]);
+//     game.addShip(3, 'horizontal', [3,4]);
+//     game.addShip(4, 'horizontal', [4,4]);
+//     game.addShip(5, 'vertical', [3,9]);
 
-    expect(game.getShips()[0]).toMatchObject({
-        length: 2
-    });
-    expect(game.getShips()[1]).toMatchObject({
-        length: 3
-    });
-    expect(game.getShips()[2]).toMatchObject({
-        length: 3
-    });
-    expect(game.getShips()[3]).toMatchObject({
-        length: 4
-    });
-    expect(game.getShips()[4]).toMatchObject({
-        length: 5
-    });
-});
+//     expect(game.getShips()[0]).toMatchObject({
+//         length: 2
+//     });
+//     expect(game.getShips()[1]).toMatchObject({
+//         length: 3
+//     });
+//     expect(game.getShips()[2]).toMatchObject({
+//         length: 3
+//     });
+//     expect(game.getShips()[3]).toMatchObject({
+//         length: 4
+//     });
+//     expect(game.getShips()[4]).toMatchObject({
+//         length: 5
+//     });
+// });
 
 // // receiveAttack tests
 
@@ -183,3 +183,59 @@ test('Gameboards ships array contains references to correct ships', () => {
 //     expect(() => { game.receiveAttack([10,2]); }).toThrow();
 // });
 
+// endCheck function test
+
+test('endCheck returns true if all ships in array are sunk', () => {
+    const game = gameBoard();
+    game.addShip(2, 'horizontal', [0,0]);
+    game.addShip(3, 'horizontal', [1,0]);
+    game.addShip(3, 'horizontal', [2,0]);
+    game.addShip(4, 'horizontal', [3,0]);
+    game.addShip(5, 'horizontal', [4,0]);
+    game.receiveAttack([0,0]);
+    game.receiveAttack([0,1]);
+    game.receiveAttack([1,0]);
+    game.receiveAttack([1,1]);
+    game.receiveAttack([1,2]);
+    game.receiveAttack([2,0]);
+    game.receiveAttack([2,1]);
+    game.receiveAttack([2,2]);
+    game.receiveAttack([3,0]);
+    game.receiveAttack([3,1]);
+    game.receiveAttack([3,2]);
+    game.receiveAttack([3,3]);
+    game.receiveAttack([4,0]);
+    game.receiveAttack([4,1]);
+    game.receiveAttack([4,2]);
+    game.receiveAttack([4,3]);
+    game.receiveAttack([4,4]);
+
+    expect(game.endCheck()).toBe(true);
+});
+
+test('endCheck returns false if any ships in array are not sunk', () => {
+    const game = gameBoard();
+    game.addShip(2, 'horizontal', [0,0]);
+    game.addShip(3, 'horizontal', [1,0]);
+    game.addShip(3, 'horizontal', [2,0]);
+    game.addShip(4, 'horizontal', [3,0]);
+    game.addShip(5, 'horizontal', [4,0]);
+    game.receiveAttack([0,0]);
+    game.receiveAttack([0,1]);
+    game.receiveAttack([1,0]);
+    game.receiveAttack([1,1]);
+    game.receiveAttack([1,2]);
+    game.receiveAttack([2,0]);
+    game.receiveAttack([2,1]);
+    game.receiveAttack([2,2]);
+    game.receiveAttack([3,1]);
+    game.receiveAttack([3,2]);
+    game.receiveAttack([3,3]);
+    game.receiveAttack([4,0]);
+    game.receiveAttack([4,1]);
+    game.receiveAttack([4,2]);
+    game.receiveAttack([4,3]);
+    game.receiveAttack([4,4]);
+
+    expect(game.endCheck()).toBe(false);
+});

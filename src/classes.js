@@ -76,13 +76,23 @@ function gameBoard() {
             board[place[0]][place[1]] != 1 && // not a registered miss
             board[place[0]][place[1]] != 2    // not a registered hit
         ) {
+
             board[place[0]][place[1]].hit();
+            board[place[0]][place[1]].isSunk();
             board[place[0]][place[1]] = 2;
         } else throw new Error("Try another tile!");
         
     };
+
+    const endCheck = () => {
+        let end = true;
+        for (let i = 0; i < shipList.length; i++) {
+            if (!shipList[i].getSunk()) end = false;
+        }
+        return end;
+    };
     
-    return { getBoard, addShip, receiveAttack, getShips };
+    return { getBoard, addShip, receiveAttack, getShips, endCheck };
 };
 
 export { ship, gameBoard };
