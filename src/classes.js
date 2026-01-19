@@ -6,17 +6,11 @@ function ship(length) {
     const getHits = () => hits;
     const hit = () => { hits++; };
 
-    let align = 'horizontal';
-    const getAlign = () => align;
-    const changeAlign = () => { if (align === 'horizontal') {
-        align = 'vertical';
-    } else align = 'horizontal'; };
-
     let sunk = false;
     const getSunk = () => sunk;
     const isSunk = () => { if (hits >= length) sunk = true; };
 
-    return { length, getHits, hit, getSunk, isSunk, getAlign, changeAlign };
+    return { length, getHits, hit, getSunk, isSunk };
 };
 
 // Create a 10x10 gameboard with 0s for unknown spaces, variable for ship, and 1s for misses, 2s for hits
@@ -35,12 +29,13 @@ function gameBoard() {
     ];
     const getBoard = () => board;
 
-    // expecting a ship factory and 2-index array which will serve as starting point placement, going left-to-right
+    // expecting length, alignment, and 2-index array for starting tile placement
+    // create ship with factory and use alignment to determine whether to place vertical or horizontal from start tile
     const addShip = (length, alignment, place) => {
         const newShip = ship(length);
-        if (newShip.getAlign() != alignment) newShip.changeAlign();
 
-        if (newShip.getAlign() === 'horizontal') {
+        // Throw if attempting to place in occupied tile
+        if (alignment === 'horizontal') {
             for (let i = place[1]; i < place[1] + newShip.length; i++) {
                 if (board[place[0]][i] != 0) {
                     throw new Error("Cannot place here!");
@@ -53,7 +48,9 @@ function gameBoard() {
                 }          
             }
         }
-        if (newShip.getAlign() === 'horizontal') {
+
+        // If everything is okay, place according to alignment, starting position, and length
+        if (alignment === 'horizontal') {
             for (let i = place[1]; i < place[1] + newShip.length; i++) {
             board[place[0]][i] = newShip;            
             }
