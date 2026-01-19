@@ -36,32 +36,47 @@ function gameBoard() {
     const getBoard = () => board;
 
     // expecting a ship factory and 2-index array which will serve as starting point placement, going left-to-right
-    const addShip = (ship, place) => {
-        if (ship.getAlign() === 'horizontal') {
-            for (let i = place[1]; i < place[1] + ship.length; i++) {
+    const addShip = (length, alignment, place) => {
+        const newShip = ship(length);
+        if (newShip.getAlign() != alignment) newShip.changeAlign();
+
+        if (newShip.getAlign() === 'horizontal') {
+            for (let i = place[1]; i < place[1] + newShip.length; i++) {
                 if (board[place[0]][i] != 0) {
                     throw new Error("Cannot place here!");
                 }       
             }
         } else {
-            for (let i = place[0]; i < place[0] + ship.length; i++) {
+            for (let i = place[0]; i < place[0] + newShip.length; i++) {
                 if (board[i][place[1]] != 0) {
                     throw new Error("Cannot place here!");
                 }          
             }
         }
-        if (ship.getAlign() === 'horizontal') {
-            for (let i = place[1]; i < place[1] + ship.length; i++) {
-            board[place[0]][i] = ship;            
+        if (newShip.getAlign() === 'horizontal') {
+            for (let i = place[1]; i < place[1] + newShip.length; i++) {
+            board[place[0]][i] = newShip;            
             }
         } else {
-            for (let i = place[0]; i < place[0] + ship.length; i++) {
-            board[i][place[1]] = ship;            
+            for (let i = place[0]; i < place[0] + newShip.length; i++) {
+            board[i][place[1]] = newShip;            
             }
         }
     };
 
     const receiveAttack = (place) => {
+            // check if tile is open and register miss if so
+        if (board[place[0]][place[1]] === 0) {
+            board[place[0]][place[1]] = 1;
+        } else if (
+            // check if it's an object and register hit if so
+            board[place[0]][place[1]] != 0 && // not an open tile
+            board[place[0]][place[1]] != 1 && // not a registered miss
+            board[place[0]][place[1]] != 2    // not a registered hit
+        ) {
+            board[place[0]][place[1]].hit();
+            board[place[0]][place[1]] = 2;
+        } else throw new Error("Try another tile!");
         
     };
     
