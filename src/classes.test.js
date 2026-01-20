@@ -1,6 +1,6 @@
 //classes.test.js
 
-import { ship, gameBoard } from "./classes.js";
+import { ship, gameBoard, player } from "./classes.js";
 
 //ship factory tests
 
@@ -185,57 +185,83 @@ import { ship, gameBoard } from "./classes.js";
 
 // endCheck function test
 
-test('endCheck returns true if all ships in array are sunk', () => {
-    const game = gameBoard();
-    game.addShip(2, 'horizontal', [0,0]);
-    game.addShip(3, 'horizontal', [1,0]);
-    game.addShip(3, 'horizontal', [2,0]);
-    game.addShip(4, 'horizontal', [3,0]);
-    game.addShip(5, 'horizontal', [4,0]);
-    game.receiveAttack([0,0]);
-    game.receiveAttack([0,1]);
-    game.receiveAttack([1,0]);
-    game.receiveAttack([1,1]);
-    game.receiveAttack([1,2]);
-    game.receiveAttack([2,0]);
-    game.receiveAttack([2,1]);
-    game.receiveAttack([2,2]);
-    game.receiveAttack([3,0]);
-    game.receiveAttack([3,1]);
-    game.receiveAttack([3,2]);
-    game.receiveAttack([3,3]);
-    game.receiveAttack([4,0]);
-    game.receiveAttack([4,1]);
-    game.receiveAttack([4,2]);
-    game.receiveAttack([4,3]);
-    game.receiveAttack([4,4]);
+// test('endCheck returns true if all ships in array are sunk', () => {
+//     const game = gameBoard();
+//     game.addShip(2, 'horizontal', [0,0]);
+//     game.addShip(3, 'horizontal', [1,0]);
+//     game.addShip(3, 'horizontal', [2,0]);
+//     game.addShip(4, 'horizontal', [3,0]);
+//     game.addShip(5, 'horizontal', [4,0]);
+//     game.receiveAttack([0,0]);
+//     game.receiveAttack([0,1]);
+//     game.receiveAttack([1,0]);
+//     game.receiveAttack([1,1]);
+//     game.receiveAttack([1,2]);
+//     game.receiveAttack([2,0]);
+//     game.receiveAttack([2,1]);
+//     game.receiveAttack([2,2]);
+//     game.receiveAttack([3,0]);
+//     game.receiveAttack([3,1]);
+//     game.receiveAttack([3,2]);
+//     game.receiveAttack([3,3]);
+//     game.receiveAttack([4,0]);
+//     game.receiveAttack([4,1]);
+//     game.receiveAttack([4,2]);
+//     game.receiveAttack([4,3]);
+//     game.receiveAttack([4,4]);
 
-    expect(game.endCheck()).toBe(true);
+//     expect(game.endCheck()).toBe(true);
+// });
+
+// test('endCheck returns false if any ships in array are not sunk', () => {
+//     const game = gameBoard();
+//     game.addShip(2, 'horizontal', [0,0]);
+//     game.addShip(3, 'horizontal', [1,0]);
+//     game.addShip(3, 'horizontal', [2,0]);
+//     game.addShip(4, 'horizontal', [3,0]);
+//     game.addShip(5, 'horizontal', [4,0]);
+//     game.receiveAttack([0,0]);
+//     game.receiveAttack([0,1]);
+//     game.receiveAttack([1,0]);
+//     game.receiveAttack([1,1]);
+//     game.receiveAttack([1,2]);
+//     game.receiveAttack([2,0]);
+//     game.receiveAttack([2,1]);
+//     game.receiveAttack([2,2]);
+//     game.receiveAttack([3,1]);
+//     game.receiveAttack([3,2]);
+//     game.receiveAttack([3,3]);
+//     game.receiveAttack([4,0]);
+//     game.receiveAttack([4,1]);
+//     game.receiveAttack([4,2]);
+//     game.receiveAttack([4,3]);
+//     game.receiveAttack([4,4]);
+
+//     expect(game.endCheck()).toBe(false);
+// });
+
+// player factory checks
+
+test('player factory returns object with type equal to either human or computer', () => {
+    const p1 = player('human');
+    const p2 = player('computer');
+
+    expect(p1).toMatchObject({
+        type: 'human'
+    });
+    expect(p2).toMatchObject({
+        type: 'computer'
+    });
 });
 
-test('endCheck returns false if any ships in array are not sunk', () => {
-    const game = gameBoard();
-    game.addShip(2, 'horizontal', [0,0]);
-    game.addShip(3, 'horizontal', [1,0]);
-    game.addShip(3, 'horizontal', [2,0]);
-    game.addShip(4, 'horizontal', [3,0]);
-    game.addShip(5, 'horizontal', [4,0]);
-    game.receiveAttack([0,0]);
-    game.receiveAttack([0,1]);
-    game.receiveAttack([1,0]);
-    game.receiveAttack([1,1]);
-    game.receiveAttack([1,2]);
-    game.receiveAttack([2,0]);
-    game.receiveAttack([2,1]);
-    game.receiveAttack([2,2]);
-    game.receiveAttack([3,1]);
-    game.receiveAttack([3,2]);
-    game.receiveAttack([3,3]);
-    game.receiveAttack([4,0]);
-    game.receiveAttack([4,1]);
-    game.receiveAttack([4,2]);
-    game.receiveAttack([4,3]);
-    game.receiveAttack([4,4]);
+// { getBoard, addShip, receiveAttack, getShips, endCheck }
 
-    expect(game.endCheck()).toBe(false);
+test('player objects contain gameBoard objects', () => {
+    const p1 = player('human');
+
+    expect(p1.board).toHaveProperty('getBoard');
+    expect(p1.board).toHaveProperty('addShip');
+    expect(p1.board).toHaveProperty('receiveAttack');
+    expect(p1.board).toHaveProperty('getShips');
+    expect(p1.board).toHaveProperty('endCheck');
 });

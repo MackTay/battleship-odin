@@ -95,4 +95,12 @@ function gameBoard() {
     return { getBoard, addShip, receiveAttack, getShips, endCheck };
 };
 
-export { ship, gameBoard };
+// CREATE PLAYER FACTORY NEXT - BUT FIRST, WRITE TESTS!!
+
+function player(type) {
+    const board = gameBoard();
+
+    return { type, board };
+};
+
+export { ship, gameBoard, player };
