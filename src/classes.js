@@ -33,12 +33,13 @@ function gameBoard() {
     const getShips = () => shipList;
 
     // expecting length, alignment, and 2-index array for starting tile placement
+    // 0 for horizontal, 1 for vertical
     // create ship with factory and use alignment to determine whether to place vertical or horizontal from start tile
     const addShip = (length, alignment, place) => {
         const newShip = ship(length);
 
         // Throw if attempting to place in occupied tile
-        if (alignment === 'horizontal') {
+        if (alignment === 0) {
             for (let i = place[1]; i < place[1] + newShip.length; i++) {
                 if (board[place[0]][i] != 0) {
                     throw new Error("Cannot place here!");
@@ -53,7 +54,7 @@ function gameBoard() {
         }
 
         // If everything is okay, place according to alignment, starting position, and length
-        if (alignment === 'horizontal') {
+        if (alignment === 0) {
             for (let i = place[1]; i < place[1] + newShip.length; i++) {
             board[place[0]][i] = newShip;            
             }
