@@ -2,28 +2,88 @@
 
 import { player, ship } from "./classes.js";
 
-const tile = document.createElement('div');
-tile.classList.add('tile');
-
-const p1Board = document.getElementById('p1');
-const p2Board = document.getElementById('p2');
-
-const p1 = player('human');
-const p2 = player('computer');
-
 // Set 1 ship up on board of inputted size
 function boardSetup(size, player) {
     if (player.board.getShips().length > 4) return;
     while (true) {
         try {
-            player.board.addShip(size,Math.floor(Math.random * 2),[Math.floor(Math.random() * 10),Math.floor(Math.random() * 10)]);
+            player.board.addShip(size, Math.floor(Math.random * 2), [Math.floor(Math.random() * 10), Math.floor(Math.random() * 10)]);
             break;
         } catch (e) { /* optionally handle error */ }
     }
 };
 
+const p1Row1 = document.getElementById('p1Row1');
+const p1Row2 = document.getElementById('p1Row2');
+const p1Row3 = document.getElementById('p1Row3');
+const p1Row4 = document.getElementById('p1Row4');
+const p1Row5 = document.getElementById('p1Row5');
+const p1Row6 = document.getElementById('p1Row6');
+const p1Row7 = document.getElementById('p1Row7');
+const p1Row8 = document.getElementById('p1Row8');
+const p1Row9 = document.getElementById('p1Row9');
+const p1Row10 = document.getElementById('p1Row10');
 
-const p1BoardInfo = p1.board.getBoard();
-const p2BoardInfo = p2.board.getBoard();
+const p2Row1 = document.getElementById('p2Row1');
+const p2Row2 = document.getElementById('p2Row2');
+const p2Row3 = document.getElementById('p2Row3');
+const p2Row4 = document.getElementById('p2Row4');
+const p2Row5 = document.getElementById('p2Row5');
+const p2Row6 = document.getElementById('p2Row6');
+const p2Row7 = document.getElementById('p2Row7');
+const p2Row8 = document.getElementById('p2Row8');
+const p2Row9 = document.getElementById('p2Row9');
+const p2Row10 = document.getElementById('p2Row10');
 
-export { boardSetup };
+// initialize p1 and 2 boards with all ships placed
+const p1 = player('human');
+boardSetup(2, p1);
+boardSetup(3, p1);
+boardSetup(3, p1);
+boardSetup(4, p1);
+boardSetup(5, p1);
+const p2 = player('computer');
+boardSetup(2, p2);
+boardSetup(3, p2);
+boardSetup(3, p2);
+boardSetup(4, p2);
+boardSetup(5, p2);
+
+function tileSetup(board, row, dispRow) {
+    board[row].forEach((e, i) => {
+        const tile = document.createElement('div');
+        tile.className = 'tile';
+        tile.dataset.place = `${row},${i}`;
+        tile.dataset.id = e; // be careful as this stores the data as a string
+        dispRow.appendChild(tile);
+    });
+};
+
+const p1Board = p1.board.getBoard();
+const p2Board = p2.board.getBoard();
+
+function setAll() {
+    tileSetup(p1Board, 0, p1Row1);
+    tileSetup(p1Board, 1, p1Row2);
+    tileSetup(p1Board, 2, p1Row3);
+    tileSetup(p1Board, 3, p1Row4);
+    tileSetup(p1Board, 4, p1Row5);
+    tileSetup(p1Board, 5, p1Row6);
+    tileSetup(p1Board, 6, p1Row7);
+    tileSetup(p1Board, 7, p1Row8);
+    tileSetup(p1Board, 8, p1Row9);
+    tileSetup(p1Board, 9, p1Row10);
+
+    tileSetup(p2Board, 0, p2Row1);
+    tileSetup(p2Board, 1, p2Row2);
+    tileSetup(p2Board, 2, p2Row3);
+    tileSetup(p2Board, 3, p2Row4);
+    tileSetup(p2Board, 4, p2Row5);
+    tileSetup(p2Board, 5, p2Row6);
+    tileSetup(p2Board, 6, p2Row7);
+    tileSetup(p2Board, 7, p2Row8);
+    tileSetup(p2Board, 8, p2Row9);
+    tileSetup(p2Board, 9, p2Row10);
+};
+
+export { boardSetup, tileSetup, setAll, p1, p2 };
