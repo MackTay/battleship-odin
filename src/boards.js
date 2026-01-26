@@ -86,10 +86,7 @@ function setAll() {
     tileSetup(p2Board, 9, p2Row10);
 };
 
-let turnTracker = 0;
-
 function p2Attempt(event) {
-    if (turnTracker != 0) return;
     const place = event.target.dataset.place.split(',').map(Number);
     p1.board.receiveAttack(place);
     if (p1.board.getBoard()[place[0]][place[1]] === 1) { // if attempt missed
@@ -100,11 +97,9 @@ function p2Attempt(event) {
         alert(`Game over! P1's ships have all been sunk and P2 is the winner!`)
     }
     }
-    turnTracker += 1;
 };
 
 function p1Attempt(event) {
-    if (turnTracker != 1) return;
     const place = event.target.dataset.place.split(',').map(Number);
     p2.board.receiveAttack(place);
     if (p2.board.getBoard()[place[0]][place[1]] === 1) { // if attempt missed
@@ -115,7 +110,6 @@ function p1Attempt(event) {
         alert(`Game over! P2's ships have all been sunk and P1 is the winner!`)
     }
     }
-    turnTracker -= 1;
 };
 
 export { boardSetup, tileSetup, setAll, p1, p2, p1Attempt, p2Attempt };
