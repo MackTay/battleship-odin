@@ -15,15 +15,23 @@ const p2Display = document.getElementById('p2');
 
 let turnTracker = 0;
 
-p1Display.addEventListener('click', (event) => {
+p1Display.addEventListener('click', (e) => {
     if (turnTracker != 1) return;
-    p1Attempt(event);
+    try {
+        p1Attempt(e);
+    } catch (e) {
+        return;
+    }
     turnTracker -= 1;
 });
 
-p2Display.addEventListener('click', (event) => {
+p2Display.addEventListener('click', (e) => {
     if (turnTracker != 0) return;
-    p2Attempt(event);
+    try {
+        p2Attempt(e);
+    } catch (e) {
+        return;
+    }
     turnTracker += 1;
 });
 
