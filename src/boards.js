@@ -86,4 +86,30 @@ function setAll() {
     tileSetup(p2Board, 9, p2Row10);
 };
 
-export { boardSetup, tileSetup, setAll, p1, p2 };
+function p1Attempt(event) {
+    const place = event.target.dataset.place.split(',').map(Number);
+    p1.board.receiveAttack(place);
+    if (p1.board.getBoard()[place[0]][place[1]] === 1) { // if attempt missed
+        event.target.style.backgroundColor = "yellow";
+    } else {
+        event.target.style.backgroundColor = "red";
+        if (p1.board.endCheck()) {
+        alert(`Game over! P1's ships have all been sunk and P2 is the winner!`)
+    }
+    }
+};
+
+function p2Attempt(event) {
+    const place = event.target.dataset.place.split(',').map(Number);
+    p2.board.receiveAttack(place);
+    if (p2.board.getBoard()[place[0]][place[1]] === 1) { // if attempt missed
+        event.target.style.backgroundColor = "yellow";
+    } else {                                             // if attempt hit
+        event.target.style.backgroundColor = "red";
+        if (p2.board.endCheck()) {
+        alert(`Game over! P2's ships have all been sunk and P1 is the winner!`)
+    }
+    }
+}
+
+export { boardSetup, tileSetup, setAll, p1, p2, p1Attempt, p2Attempt };
