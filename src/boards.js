@@ -36,13 +36,65 @@ const p2Row9 = document.getElementById('p2Row9');
 const p2Row10 = document.getElementById('p2Row10');
 
 // initialize p1 and 2 boards with all ships placed
-const p1 = player('human');
+let p1 = player('human');
 boardSetup(2, p1);
 boardSetup(3, p1);
 boardSetup(3, p1);
 boardSetup(4, p1);
 boardSetup(5, p1);
-const p2 = player('computer');
+
+// Below function resets the p1 board, re-sets ships up in the factory, deletes the tiles via the DOM, and re-places them with the updated info.
+
+function resetP1Ships() {
+    p1 = player('human');
+    boardSetup(2, p1);
+    boardSetup(3, p1);
+    boardSetup(3, p1);
+    boardSetup(4, p1);
+    boardSetup(5, p1);
+    p1Board = p1.board.getBoard();
+
+    p1Row1.replaceChildren();
+    p1Row2.replaceChildren();
+    p1Row3.replaceChildren();
+    p1Row4.replaceChildren();
+    p1Row5.replaceChildren();
+    p1Row6.replaceChildren();
+    p1Row7.replaceChildren();
+    p1Row8.replaceChildren();
+    p1Row9.replaceChildren();
+    p1Row10.replaceChildren();
+
+    revealP1();
+};
+
+function revealTiles(board, row, dispRow) {
+    board[row].forEach((e, i) => {
+        const tile = document.createElement('div');
+        tile.className = 'tile';
+        tile.dataset.place = `${row},${i}`;
+        tile.dataset.id = e; // be careful as this stores the data as a string
+        dispRow.appendChild(tile);
+        if (e != 0) {
+            tile.style.backgroundColor = "purple";
+        }
+    });
+};
+
+function revealP1() {
+    revealTiles(p1Board, 0, p1Row1);
+    revealTiles(p1Board, 1, p1Row2);
+    revealTiles(p1Board, 2, p1Row3);
+    revealTiles(p1Board, 3, p1Row4);
+    revealTiles(p1Board, 4, p1Row5);
+    revealTiles(p1Board, 5, p1Row6);
+    revealTiles(p1Board, 6, p1Row7);
+    revealTiles(p1Board, 7, p1Row8);
+    revealTiles(p1Board, 8, p1Row9);
+    revealTiles(p1Board, 9, p1Row10);
+};
+
+let p2 = player('computer');
 boardSetup(2, p2);
 boardSetup(3, p2);
 boardSetup(3, p2);
@@ -59,8 +111,8 @@ function tileSetup(board, row, dispRow) {
     });
 };
 
-const p1Board = p1.board.getBoard();
-const p2Board = p2.board.getBoard();
+let p1Board = p1.board.getBoard();
+let p2Board = p2.board.getBoard();
 
 function setAll() {
     tileSetup(p1Board, 0, p1Row1);
@@ -148,4 +200,4 @@ function compTurn() {
     compPaint(place);
 };
 
-export { boardSetup, tileSetup, setAll, p1, p2, p1Attempt, p2Attempt, compTurn };
+export { boardSetup, tileSetup, setAll, p1, p2, p1Attempt, p2Attempt, compTurn, resetP1Ships, revealP1 };
