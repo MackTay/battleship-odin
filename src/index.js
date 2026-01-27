@@ -2,12 +2,14 @@
 
 import "./styles.css";
 import { ship, gameBoard, player } from "./classes.js";
-import { setAll, p1, p2, p1Attempt, p2Attempt } from "./boards.js";
+import { setAll, p1, p2, p1Attempt, p2Attempt, compTurn } from "./boards.js";
 
 const startBtn = document.getElementById('start');
 startBtn.addEventListener('click', () => {
-    setAll();
-    alert("Player 1, START")
+    if (!document.querySelector('#p1Row1 :nth-child(1)')) {
+        setAll();
+        alert("Player 1, START");
+    } 
 });
 
 const p1Display = document.getElementById('p1');
@@ -16,23 +18,24 @@ const p2Display = document.getElementById('p2');
 let turnTracker = 0;
 
 p1Display.addEventListener('click', (e) => {
-    if (turnTracker != 1) return;
+    // if (turnTracker != 1) return;
     try {
         p1Attempt(e);
     } catch (e) {
         return;
     }
-    turnTracker -= 1;
+    // turnTracker -= 1;
 });
 
 p2Display.addEventListener('click', (e) => {
-    if (turnTracker != 0) return;
+    // if (turnTracker != 0) return;
     try {
         p2Attempt(e);
     } catch (e) {
         return;
     }
-    turnTracker += 1;
+    setTimeout(() => compTurn(), 1000);
+    // turnTracker += 1;
 });
 
 // need to add computer functionality

@@ -86,19 +86,6 @@ function setAll() {
     tileSetup(p2Board, 9, p2Row10);
 };
 
-function p2Attempt(event) {
-    const place = event.target.dataset.place.split(',').map(Number);
-    p1.board.receiveAttack(place);
-    if (p1.board.getBoard()[place[0]][place[1]] === 1) { // if attempt missed
-        event.target.style.backgroundColor = "yellow";
-    } else {
-        event.target.style.backgroundColor = "red";
-        if (p1.board.endCheck()) {
-        alert(`Game over! P1's ships have all been sunk and P2 is the winner!`)
-    }
-    }
-};
-
 function p1Attempt(event) {
     const place = event.target.dataset.place.split(',').map(Number);
     p2.board.receiveAttack(place);
@@ -112,4 +99,53 @@ function p1Attempt(event) {
     }
 };
 
-export { boardSetup, tileSetup, setAll, p1, p2, p1Attempt, p2Attempt };
+function p2Attempt(event) {
+    const place = event.target.dataset.place.split(',').map(Number);
+    p1.board.receiveAttack(place);
+    if (p1.board.getBoard()[place[0]][place[1]] === 1) { // if attempt missed
+        event.target.style.backgroundColor = "yellow";
+    } else {
+        event.target.style.backgroundColor = "red";
+        if (p1.board.endCheck()) {
+        alert(`Game over! P1's ships have all been sunk and P2 is the winner!`)
+    }
+    }
+};
+
+function compAttack() {
+    let place;
+    while (true) {
+        try {
+            place = [Math.floor(Math.random() * 10), Math.floor(Math.random() * 10)];
+            p1.board.receiveAttack(place);
+            break;
+        } catch (e) { /* optionally handle error */ }
+    }
+    return place;
+};
+
+function compPaint(place) {
+    if (p1.board.getBoard()[place[0]][place[1]] === 1) { // if attempt missed
+        // const row = document.querySelector(`#p1 :nth-child(${place[0] + 2})`);
+        // const tile = row.querySelector(`:nth-child(${place[1] + 1})`);
+        const tile = document.querySelector(`[data-place='${place[0]},${place[1]}']`);
+        tile.style.backgroundColor = "yellow";
+        console.log('yellow');
+    } else {
+        // const row = document.querySelector(`#p1 :nth-child(${place[0] + 2})`);
+        // const tile = row.querySelector(`:nth-child(${place[1] + 1})`);
+        const tile = document.querySelector(`[data-place='${place[0]},${place[1]}']`);
+        tile.style.backgroundColor = "red";
+        console.log('red');
+        if (p1.board.endCheck()) {
+        alert(`Game over! P1's ships have all been sunk and P2 is the winner!`)
+    }
+    }
+}
+
+function compTurn() {
+    const place = compAttack();
+    compPaint(place);
+};
+
+export { boardSetup, tileSetup, setAll, p1, p2, p1Attempt, p2Attempt, compTurn };
