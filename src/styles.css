@@ -57,7 +57,7 @@ h1 {
     margin-bottom: 5vh;
 }
 
-#startBtn {
+#buttons {
     display: flex;
     justify-content: center;
     margin-bottom: 2vh;

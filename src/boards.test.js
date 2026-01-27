@@ -1,6 +1,6 @@
 // boards.test.js
 
-import { boardSetup } from './boards.js';
+import { boardSetup, compAttempt } from './boards.js';
 import { player } from './classes.js';
 
 test('boardSetup adds ships to board`s ship list', () => {
