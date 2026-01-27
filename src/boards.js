@@ -114,18 +114,7 @@ function tileSetup(board, row, dispRow) {
 let p1Board = p1.board.getBoard();
 let p2Board = p2.board.getBoard();
 
-function setAll() {
-    tileSetup(p1Board, 0, p1Row1);
-    tileSetup(p1Board, 1, p1Row2);
-    tileSetup(p1Board, 2, p1Row3);
-    tileSetup(p1Board, 3, p1Row4);
-    tileSetup(p1Board, 4, p1Row5);
-    tileSetup(p1Board, 5, p1Row6);
-    tileSetup(p1Board, 6, p1Row7);
-    tileSetup(p1Board, 7, p1Row8);
-    tileSetup(p1Board, 8, p1Row9);
-    tileSetup(p1Board, 9, p1Row10);
-
+function setP2() {
     tileSetup(p2Board, 0, p2Row1);
     tileSetup(p2Board, 1, p2Row2);
     tileSetup(p2Board, 2, p2Row3);
@@ -200,4 +189,4 @@ function compTurn() {
     compPaint(place);
 };
 
-export { boardSetup, tileSetup, setAll, p1, p2, p1Attempt, p2Attempt, compTurn, resetP1Ships, revealP1 };
+export { boardSetup, tileSetup, setP2, p1, p2, p1Attempt, p2Attempt, compTurn, resetP1Ships, revealP1 };
